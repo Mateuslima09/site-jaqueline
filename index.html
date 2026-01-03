@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Cherry Pink Boutique - Moda Feminina do P ao Plus Size. Vestidos, Conjuntos e muito mais." />
+  <title>Cherry Pink Boutique | Moda Feminina</title>
+  <!-- Use FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/src/style.css">
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script type="text/javascript">
+    (function () {
+      emailjs.init({
+        publicKey: "M2CRbCgNMzOIru-3v",
+      });
+    })();
+  </script>
+  <style>
+    /* Critical CSS for Preloader */
+    #preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      z-index: 9999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+    }
+
+    .loader {
+      width: 50px;
+      height: 50px;
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #C93B55;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    .loader-icon {
+      position: absolute;
+      color: #C93B55;
+      font-size: 1.2rem;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(0.8);
+        opacity: 0.8;
+      }
+
+      50% {
+        transform: scale(1.1);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(0.8);
+        opacity: 0.8;
+      }
+    }
+
+    body.loaded #preloader {
+      opacity: 0;
+      visibility: hidden;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="loader"></div>
+    <i class="fa-solid fa-cherry loader-icon"></i>
+  </div>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <a href="#" class="logo"><i class="fa-solid fa-cherry"></i> Cherry Pink</a>
+      <nav>
+        <div class="mobile-menu-btn" id="mobile-menu-btn">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#hero">Início</a></li>
+          <li><a href="#catalog">Catálogo</a></li>
+          <li><a href="#about">Sobre Nós</a></li>
+          <li><a href="#contact">Contato</a></li>
+          <li id="auth-nav-item">
+            <a href="#" id="login-btn"><i class="fa-regular fa-user"></i> Entrar</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Auth Modal -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="auth-modal">
+      <span class="close-modal" id="close-modal">&times;</span>
+      <div class="auth-tabs">
+        <div class="auth-tab active" data-tab="login">Entrar</div>
+        <div class="auth-tab" data-tab="register">Cadastrar</div>
+      </div>
+
+      <!-- Login Form -->
+      <form class="auth-form active" id="login-form">
+        <div class="form-group">
+          <input type="email" id="login-email" placeholder="E-mail" required>
+        </div>
+        <div class="form-group">
+          <input type="password" id="login-password" placeholder="Senha" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Entrar</button>
+        <div style="text-align: center; margin-top: 10px;">
+          <a href="#" id="forgot-password-link" style="font-size: 0.9rem; color: #777;">Esqueceu a senha?</a>
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form class="auth-form" id="register-form">
+        <div class="form-group">
+          <input type="text" id="register-name" placeholder="Nome Completo" required>
+        </div>
+        <div class="form-group">
+          <input type="email" id="register-email" placeholder="E-mail" required>
+        </div>
+        <div class="form-group">
+          <input type="password" id="register-password" placeholder="Senha" required>
+        </div>
+
+        <!-- Password Strength Feedback -->
+        <div id="password-feedback" class="password-feedback" style="display: none;">
+          <ul>
+            <li id="rule-length" class="invalid"><i class="fa-solid fa-circle-xmark"></i> Mínimo 8 caracteres</li>
+            <li id="rule-upper" class="invalid"><i class="fa-solid fa-circle-xmark"></i> Letra Maiúscula</li>
+            <li id="rule-number" class="invalid"><i class="fa-solid fa-circle-xmark"></i> Número</li>
+          </ul>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="btn-register-submit">Criar Conta</button>
+      </form>
+
+      <!-- Verify Code Form -->
+      <form class="auth-form" id="verify-form">
+        <p style="text-align: center; margin-bottom: 15px; font-size: 0.9em; color: #666;">
+          Digite o código enviado para o seu e-mail.
+        </p>
+        <div class="form-group">
+          <input type="text" id="verify-code" placeholder="Código de 6 dígitos" required maxlength="6"
+            style="letter-spacing: 5px; text-align: center; font-size: 1.2em;">
+        </div>
+        <button type="submit" class="btn btn-primary">Verificar e Entrar</button>
+      </form>
+
+      <!-- Forgot Password Request Form -->
+      <form class="auth-form" id="forgot-password-form">
+        <h4 style="text-align: center; margin-bottom: 15px;">Recuperar Senha</h4>
+        <p style="text-align: center; margin-bottom: 15px; font-size: 0.9em; color: #666;">
+          Digite seu e-mail para receber um código de recuperação.
+        </p>
+        <div class="form-group">
+          <input type="email" id="forgot-email" placeholder="Seu e-mail cadastrado" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Enviar Código</button>
+        <button type="button" class="btn btn-outline" id="back-to-login"
+          style="margin-top: 10px; width: 100%;">Voltar</button>
+      </form>
+
+      <!-- Reset Password Form -->
+      <form class="auth-form" id="reset-password-form">
+        <h4 style="text-align: center; margin-bottom: 15px;">Redefinir Senha</h4>
+        <div class="form-group">
+          <input type="text" id="reset-code" placeholder="Código de 6 dígitos" required maxlength="6"
+            style="letter-spacing: 5px; text-align: center; font-size: 1.2em;">
+        </div>
+        <div class="form-group">
+          <input type="password" id="reset-new-password" placeholder="Nova Senha" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Alterar Senha</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Product Modal (Admin) -->
+  <div class="modal-overlay" id="product-modal">
+    <div class="auth-modal">
+      <span class="close-modal" id="close-product-modal">&times;</span>
+      <h3 style="text-align: center; margin-bottom: 20px;">Gerenciar Produto</h3>
+      <form class="auth-form active" id="product-form">
+        <input type="hidden" id="product-id">
+        <div class="admin-form-group">
+          <label>Nome do Produto</label>
+          <input type="text" id="product-title" required>
+        </div>
+        <div class="admin-form-group">
+          <label>Preço Original (De)</label>
+          <input type="text" id="product-price" placeholder="R$ 0,00" required>
+        </div>
+        <div class="admin-form-group">
+          <label>Preço Promocional (Por) - Opcional</label>
+          <input type="text" id="product-promo-price" placeholder="R$ 0,00">
+        </div>
+        <div class="admin-form-group">
+          <label>Categoria</label>
+          <select id="product-category" required>
+            <!-- Filled by JS -->
+          </select>
+        </div>
+        <div class="admin-form-group">
+          <label>Descrição Detalhada</label>
+          <textarea id="product-description" rows="4" placeholder="Detalhes sobre o tecido, caimento, etc."
+            style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; resize: vertical;"></textarea>
+        </div>
+        <div class="admin-form-group">
+          <label>Imagem da Capa (URL ou Upload)</label>
+          <input type="text" id="product-image" placeholder="https://...">
+          <input type="file" id="product-image-upload" accept="image/*" style="margin-top: 5px;">
+        </div>
+
+        <!-- New: Gallery Upload -->
+        <div class="admin-form-group">
+          <label>Galeria de Fotos (Opcional)</label>
+          <input type="file" id="product-gallery-upload" accept="image/*" multiple>
+          <small style="color: #888;">Selecione várias imagens para o cliente ver detalhes.</small>
+        </div>
+
+        <!-- Stock Control -->
+        <div class="admin-form-group">
+          <label style="display: block; margin-bottom: 10px; font-weight: 500;">Controle de Estoque</label>
+          <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">
+            <label style="font-weight: normal; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+              <input type="checkbox" id="stock-unlimited" checked> Estoque Ilimitado
+            </label>
+          </div>
+          <div id="stock-qty-wrapper" style="display: none;">
+            <label style="font-size:0.9rem;">Quantidade Disponível</label>
+            <input type="number" id="stock-qty" placeholder="0" min="0" style="width: 100px;">
+          </div>
+        </div>
+
+        <!-- Size Configuration -->
+        <div class="admin-form-group">
+          <label>Tipo de Grade de Tamanhos</label>
+          <div style="display: flex; gap: 20px; margin-bottom: 10px;">
+            <label style="font-weight: normal;"><input type="radio" name="sizeType" value="letters" checked> Letras (P,
+              M, G...)</label>
+            <label style="font-weight: normal;"><input type="radio" name="sizeType" value="numbers"> Numérica (34,
+              36...)</label>
+            <label style="font-weight: normal;"><input type="radio" name="sizeType" value="custom">
+              Personalizado</label>
+          </div>
+
+          <label>Tamanhos Disponíveis</label>
+          <div id="size-options-container" style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <!-- Populated by JS based on Radio -->
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Salvar Produto</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Product Details Modal (Public) -->
+  <div class="modal-overlay" id="product-details-modal">
+    <div class="product-details-content">
+      <span class="close-modal" id="close-details-modal">&times;</span>
+      <div class="details-grid">
+        <!-- Modified: Left Column with Gallery -->
+        <div class="details-left-col">
+          <div class="details-image">
+            <button class="carousel-btn prev" id="carousel-prev"><i class="fa-solid fa-chevron-left"></i></button>
+            <img src="" id="detail-image" alt="Produto">
+            <button class="carousel-btn next" id="carousel-next"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+          <div class="gallery-thumbnails" id="detail-thumbnails">
+            <!-- Thumbnails injected here -->
+          </div>
+        </div>
+        <div class="details-info">
+          <span class="detail-category" id="detail-category">Categoria</span>
+          <h2 id="detail-title">Nome do Produto</h2>
+          <p class="detail-price" id="detail-price">R$ 0,00</p>
+          <p class="detail-desc">Uma peça exclusiva Cherry Pink, feita para realçar sua elegância com conforto e estilo.
+            Tecido premium e acabamento impecável.</p>
+
+          <div class="detail-options">
+            <label>Tamanho:</label>
+            <div class="size-selector" id="detail-sizes">
+              <button class="size-btn">P</button>
+              <button class="size-btn active">M</button>
+              <button class="size-btn">G</button>
+              <button class="size-btn">GG</button>
+            </div>
+          </div>
+
+          <div class="detail-actions">
+            <button class="btn btn-primary btn-full" id="btn-buy-now">
+              <i class="fa-brands fa-whatsapp"></i> Comprar Agora
+            </button>
+            <button class="btn btn-outline btn-full" id="btn-add-cart">
+              <i class="fa-solid fa-bag-shopping"></i> Adicionar à Sacola
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard (Hidden by default) -->
+  <section id="admin-dashboard" class="admin-dashboard">
+    <div class="container">
+      <div class="admin-header">
+        <h2>Painel do Administrador</h2>
+      </div>
+
+      <div class="admin-tabs">
+        <div class="admin-tab active" data-admintab="products">Produtos</div>
+        <div class="admin-tab" data-admintab="collections">Coleções</div>
+        <div class="admin-tab" data-admintab="theme">Aparência</div>
+        <div class="admin-tab" data-admintab="config">Configurações</div>
+      </div>
+
+      <!-- Products Tab -->
+      <div class="admin-tab-content active" id="admin-products">
+        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+          <button class="btn btn-primary" id="add-product-btn"><i class="fa-solid fa-plus"></i> Novo Produto</button>
+          <input type="text" id="admin-search-input" placeholder="Buscar produto..."
+            style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
+        </div>
+        <div class="admin-table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Imagem</th>
+                <th>Nome</th>
+                <th>Estoque</th>
+                <th>Categoria</th>
+                <th>Preço</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products-table">
+              <!-- Admin products injected here -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Collections Tab -->
+      <div class="admin-tab-content" id="admin-collections">
+        <div style="display: flex; gap: 20px; align-items: flex-start;">
+          <div style="flex: 1;">
+            <h3>Criar Coleção</h3>
+            <form id="collection-form" style="display: flex; gap: 10px; margin-bottom: 20px;">
+              <input type="text" id="collection-name" placeholder="Nome da Coleção (ex: Sapatos)"
+                style="padding: 10px; border: 1px solid #ddd; border-radius: 6px; flex: 1;">
+              <button type="submit" class="btn btn-primary">Adicionar</button>
+            </form>
+          </div>
+          <div style="flex: 1;">
+            <h3>Minhas Coleções</h3>
+            <div class="collection-list" id="collection-list">
+              <!-- Collections List -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Theme Tab -->
+      <div class="admin-tab-content" id="admin-theme">
+        <h3 style="color: var(--color-primary); margin-bottom: 20px;">Personalizar Cores</h3>
+        <p style="margin-bottom: 20px; color: #666;">Escolha as cores principais do seu site ou selecione um tema
+          predefinido.</p>
+
+        <!-- Theme Presets -->
+        <div class="theme-presets">
+          <button class="theme-preset-btn active" data-theme="default">
+            <i class="fa-solid fa-palette"></i> Padrão
+          </button>
+          <button class="theme-preset-btn" data-theme="christmas">
+            <i class="fa-solid fa-gift"></i> Natal
+          </button>
+          <button class="theme-preset-btn" data-theme="newyear">
+            <i class="fa-solid fa-champagne-glasses"></i> Ano Novo
+          </button>
+          <button class="theme-preset-btn" data-theme="dark">
+            <i class="fa-solid fa-moon"></i> Modo Escuro
+          </button>
+          <button class="theme-preset-btn" data-theme="promo">
+            <i class="fa-solid fa-tags"></i> Promoção
+          </button>
+        </div>
+
+        <div class="theme-grid">
+          <div class="color-input-wrapper">
+            <input type="color" id="color-primary" value="#C93B55">
+            <label>Cor Principal</label>
+          </div>
+          <div class="color-input-wrapper">
+            <input type="color" id="color-secondary" value="#F9F3F3">
+            <label>Fundo Secundário</label>
+          </div>
+          <div class="color-input-wrapper">
+            <input type="color" id="color-text" value="#2C2C2C">
+            <label>Cor do Texto</label>
+          </div>
+          <div class="color-input-wrapper">
+            <input type="color" id="color-header" value="#FFFFFF">
+            <label>Cabeçalho</label>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px;">
+          <label style="display: block; margin-bottom: 10px; font-weight: 500;">Tipo de Fundo</label>
+          <div style="display: flex; gap: 20px;">
+            <label style="font-weight: normal; cursor: pointer;">
+              <input type="radio" name="bgType" value="floral" checked> Floral (Rosas & Pérolas)
+            </label>
+            <label style="font-weight: normal; cursor: pointer;">
+              <input type="radio" name="bgType" value="solid"> Liso (Cor Sólida)
+            </label>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="save-theme-btn" style="margin-top: 20px;">Salvar Tema</button>
+        <button class="btn btn-outline" id="reset-theme-btn" style="margin-top: 20px;">Restaurar Padrão</button>
+      </div>
+
+      <!-- Config Tab (New) -->
+      <div class="admin-tab-content" id="admin-config">
+        <h3><i class="fa-solid fa-gear"></i> Configurações da Loja</h3>
+        <div class="admin-panel config-panel"
+          style="background: white; padding: 25px; border-radius: 8px; border: 1px solid #eee; max-width: 600px;">
+          <form id="store-config-form">
+            <div class="form-group">
+              <label style="display: block; margin-bottom: 8px; font-weight: 500;">Número do WhatsApp</label>
+              <p style="font-size: 0.9rem; color: #777; margin-bottom: 10px;">Digite apenas números, incluindo o código
+                do país (55) e o DDD.</p>
+              <input type="text" id="config-whatsapp" placeholder="Ex: 5511999999999" required
+                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem;">
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top: 15px;">Salvar Configurações</button>
+          </form>
+
+          <hr style="margin: 30px 0; border: 0; border-top: 1px solid #eee;">
+
+          <h4 style="color: #d32f2f; margin-bottom: 15px;"><i class="fa-solid fa-triangle-exclamation"></i> Zona de
+            Perigo</h4>
+          <button id="btn-reset-users" class="btn btn-outline"
+            style="color: #d32f2f; border-color: #d32f2f; width: 100%;">
+            Limpar Todas as Contas (Reset Users)
+          </button>
+          <p style="font-size: 0.8rem; color: #999; margin-top: 10px;">Isso apagará todos os clientes cadastrados
+            (exceto o admin hardcoded).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- My Orders Section (Hidden by default) -->
+  <section id="my-orders-section" class="admin-dashboard">
+    <div class="container">
+      <div class="admin-header">
+        <h2>Meus Pedidos (Histórico de WhatsApp)</h2>
+      </div>
+      <div class="admin-tab-content active" style="display: block;">
+
+        <!-- Filter Controls -->
+        <div class="filter-controls" style="margin-bottom: 15px; display: flex; gap: 10px; align-items: center;">
+          <label for="order-date-filter" style="font-weight: 500;">Filtrar por Data:</label>
+          <input type="date" id="order-date-filter" class="form-control" style="max-width: 200px; padding: 5px;">
+          <button id="clear-order-filter" class="btn btn-outline btn-sm">Limpar Filtro</button>
+          <button id="clear-history-test-btn" class="btn btn-sm"
+            style="background: #ff5c7c; color: white; margin-left: auto;">🗑️ Limpar Tudo (Teste)</button>
+        </div>
+
+        <div class="admin-table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Foto</th>
+                <th>Produto</th>
+                <th>Tamanho</th>
+                <th>Preço</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="my-orders-table">
+              <!-- Orders injected here -->
+            </tbody>
+          </table>
+          <div id="empty-orders-msg" style="text-align: center; padding: 40px; display: none;">
+            <p>Você ainda não iniciou nenhuma compra.</p>
+            <a href="#catalog" class="btn btn-primary" style="margin-top: 10px;">Ver Catálogo</a>
+          </div>
+
+          <!-- Load More Button -->
+          <div id="load-more-orders-container" style="text-align: center; margin-top: 20px; display: none;">
+            <button id="btn-load-more-orders" class="btn btn-outline">Carregar Mais Pedidos</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="container">
+      <div class="hero-content reveal">
+        <span class="hero-subtitle">Moda Feminina</span>
+        <h1>Elegância e Conforto para Todas as Curvas</h1>
+        <p>Descubra a coleção Cherry Pink. Do P ao Plus Size, encontre o look perfeito que realça sua beleza
+          natural.
+        </p>
+        <a href="#catalog" class="btn btn-primary">Ver Coleção</a>
+      </div>
+      <div class="hero-image reveal">
+        <img
+          src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+          alt="Modelo Cherry Pink">
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Section -->
+  <section id="catalog" class="catalog">
+    <div class="container">
+      <h2 class="reveal">Nossa Coleção</h2>
+      <div class="search-container reveal" style="max-width: 600px; margin: 0 auto 20px auto; padding: 0 20px;">
+        <input type="text" id="public-search-input" placeholder="Buscar modelo (ex: Vestido, Floral, M...)"
+          style="width: 100%; padding: 12px 20px; border: 1px solid #ddd; border-radius: 30px; font-size: 1rem; outline: none; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+      </div>
+      <div class="filter-buttons reveal" id="catalog-filters">
+        <!-- Filters injected by JS -->
+      </div>
+      <div class="products-grid" id="products-grid">
+        <!-- Products will be injected by JS -->
+      </div>
+      <div id="load-more-container" style="text-align: center; margin-top: 30px; display: none;">
+        <button id="btn-load-more" class="btn btn-outline">Carregar Mais Produtos</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <div class="container">
+      <div class="about-image reveal">
+        <img
+          src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+          alt="Loja Cherry Pink">
+      </div>
+      <div class="about-text reveal">
+        <h2>Sobre a Cherry Pink</h2>
+        <p>Somos apaixonados por moda e acreditamos que toda mulher merece se sentir linda e confiante. A Cherry
+          Pink
+          Boutique nasceu com a missão de trazer as últimas tendências com um toque de delicadeza e sofisticação.
+        </p>
+        <p>Nossas peças são selecionadas com carinho para oferecer qualidade, conforto e estilo, atendendo a todos
+          os
+          corpos, do P ao Plus Size.</p>
+
+        <div class="features">
+          <div class="feature-item">
+            <i class="fa-solid fa-truck-fast feature-icon"></i>
+            <p>Envio Rápido</p>
+          </div>
+          <div class="feature-item">
+            <i class="fa-regular fa-credit-card feature-icon"></i>
+            <p>3x Sem Juros</p>
+          </div>
+          <div class="feature-item">
+            <i class="fa-solid fa-medal feature-icon"></i>
+            <p>Qualidade</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-col">
+          <span class="footer-logo">Cherry Pink</span>
+          <p>Sua loja de moda feminina favorita. Estilo, elegância e preço justo em um só lugar.</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/usercherry.pink?igsh=eTI4cmZmNTQ2ZGg2" target="_blank"><i
+                class="fa-brands fa-instagram"></i></a>
+            <a href="#" id="footer-whatsapp-link" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Links Rápidos</h3>
+          <ul>
+            <li><a href="#hero">Início</a></li>
+            <li><a href="#catalog">Catálogo</a></li>
+            <li><a href="#about">Quem Somos</a></li>
+            <li><a href="#">Política de Trocas</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contato</h3>
+          <ul>
+            <li><i class="fa-solid fa-location-dot"></i> Uberlândia, MG</li>
+            <li id="footer-phone-text"><i class="fa-solid fa-phone"></i> (11) 99999-9999</li>
+            <li><i class="fa-solid fa-envelope"></i> contatocherryypink@gmail.com</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Novidades</h3>
+          <p>Receba ofertas exclusivas no seu e-mail.</p>
+          <form class="newsletter-form" id="newsletter-form">
+            <input type="email" id="newsletter-email" placeholder="Seu e-mail" required>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>&copy; 2025 Cherry Pink Boutique. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Cart Button -->
+  <div class="cart-floating-btn" id="cart-floating-btn">
+    <i class="fa-solid fa-bag-shopping"></i>
+    <span class="cart-count" id="cart-count">0</span>
+  </div>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-sidebar-overlay" id="cart-sidebar-overlay"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h3>Sua Sacola</h3>
+      <span class="close-cart" id="close-cart"><i class="fa-solid fa-xmark"></i></span>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <!-- Items injected via JS -->
+      <div class="empty-cart-msg">Sua sacola está vazia.</div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cart-total-price">R$ 0,00</span>
+      </div>
+      <button class="btn btn-primary btn-full" id="btn-checkout-whatsapp">
+        <i class="fa-brands fa-whatsapp"></i> Finalizar Pedido
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
